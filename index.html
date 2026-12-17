@@ -6,12 +6,12 @@
   <title>THE VELVET INTEL — Interactive 3D Web Studio</title>
   <style>
     :root {
-      --bg: #070709;
-      --surface: #101015;
-      --text: #f4f4f6;
-      --muted: #8e8e9a;
-      --accent: #ff5e1a;
-      --gold: #d4af37;
+      --bg: #06070b;
+      --surface: #0d101a;
+      --text: #f4f7ff;
+      --muted: #8a94b8;
+      --accent: #1e50ff;
+      --cyan: #00c2ff;
       --v: 0;
     }
 
@@ -44,9 +44,9 @@
       justify-content: space-between;
       align-items: center;
       z-index: 100;
-      background: rgba(7, 7, 9, 0.75);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(6, 7, 11, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(30, 80, 255, 0.18);
     }
 
     .logo {
@@ -57,18 +57,18 @@
     }
 
     .logo span {
-      color: var(--accent);
+      color: var(--cyan);
     }
 
     .nav-cta {
       padding: 8px 16px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(30, 80, 255, 0.15);
       color: var(--text);
       text-decoration: none;
       font-size: 0.8rem;
       font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(30, 80, 255, 0.45);
       transition: 0.3s;
     }
 
@@ -93,34 +93,33 @@
 
     .ambient-glow {
       position: absolute;
-      width: 340px;
-      height: 340px;
+      width: 360px;
+      height: 360px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 94, 26, 0.55) 0%, rgba(212, 175, 55, 0.15) 45%, transparent 70%);
-      filter: blur(40px);
-      opacity: calc(0.15 + var(--v) * 0.85);
-      transform: scale(calc(0.8 + var(--v) * 0.6));
+      background: radial-gradient(circle, rgba(30, 80, 255, 0.65) 0%, rgba(0, 194, 255, 0.22) 45%, transparent 70%);
+      filter: blur(45px);
+      opacity: calc(0.18 + var(--v) * 0.82);
+      transform: scale(calc(0.8 + var(--v) * 0.75));
       pointer-events: none;
-      transition: opacity 0.05s linear;
     }
 
     .badge {
       font-size: 0.72rem;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--cyan);
       margin-bottom: 16px;
       z-index: 2;
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 7vw, 4.5rem);
+      font-size: clamp(2.1rem, 7vw, 4.3rem);
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -1px;
       max-width: 820px;
       z-index: 2;
-      background: linear-gradient(180deg, #ffffff 30%, #7c7c8a 100%);
+      background: linear-gradient(180deg, #ffffff 35%, #7c8ec4 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -133,7 +132,7 @@
       z-index: 2;
     }
 
-    /* Interactive Reactor Core */
+    /* Interactive Reactor Orb */
     .reactor-wrap {
       position: relative;
       z-index: 2;
@@ -144,24 +143,24 @@
     }
 
     .hold-orb {
-      width: 130px;
-      height: 130px;
+      width: 142px;
+      height: 142px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #24242e, #0c0c10);
-      border: 2px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 0 calc(var(--v) * 55px) rgba(255, 94, 26, calc(0.2 + var(--v) * 0.8)),
-                  inset 0 0 calc(var(--v) * 30px) rgba(255, 94, 26, 0.6);
+      background: radial-gradient(circle at 30% 30%, #151d36, #080a12);
+      border: 2px solid rgba(30, 80, 255, 0.45);
+      box-shadow: 0 0 calc(var(--v) * 65px) rgba(30, 80, 255, calc(0.3 + var(--v) * 0.7)),
+                  inset 0 0 calc(var(--v) * 35px) rgba(0, 194, 255, 0.75);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      transform: scale(calc(1 + var(--v) * 0.08));
+      transform: scale(calc(1 + var(--v) * 0.1));
       touch-action: none;
     }
 
     .orb-temp {
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: #fff;
@@ -171,13 +170,13 @@
       font-size: 0.65rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--cyan);
       margin-top: 4px;
     }
 
     .progress-bar {
       width: 180px;
-      height: 3px;
+      height: 4px;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 99px;
       overflow: hidden;
@@ -186,12 +185,12 @@
     .progress-fill {
       height: 100%;
       width: calc(var(--v) * 100%);
-      background: linear-gradient(90deg, var(--gold), var(--accent));
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
     }
 
-    /* Section General */
+    /* Sections */
     section {
-      padding: 80px 6%;
+      padding: 75px 6%;
       max-width: 1150px;
       margin: 0 auto;
     }
@@ -200,22 +199,21 @@
       font-size: 0.75rem;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--cyan);
       margin-bottom: 10px;
     }
 
     .sec-heading {
-      font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+      font-size: clamp(1.6rem, 4.5vw, 2.5rem);
       font-weight: 700;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
-    /* Interactive 3-Finish Showcase (Video Technique #7) */
+    /* Interactive Split Showcase */
     .split-showcase {
       display: flex;
       gap: 12px;
-      height: 380px;
-      margin-bottom: 20px;
+      height: 360px;
     }
 
     .split-card {
@@ -225,27 +223,26 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      position: relative;
-      overflow: hidden;
       cursor: pointer;
-      transition: flex 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s;
+      border: 1px solid rgba(30, 80, 255, 0.18);
     }
 
-    .split-card.active,
-    .split-card:hover {
-      flex: 2.4;
+    .split-card.active {
+      flex: 2.5;
+      border-color: var(--cyan);
+      box-shadow: 0 12px 32px rgba(30, 80, 255, 0.18);
     }
 
-    .card-1 { background: linear-gradient(145deg, #16161d, #0a0a0d); }
-    .card-2 { background: linear-gradient(145deg, #271812, #0d0908); }
-    .card-3 { background: linear-gradient(145deg, #1b222c, #090c10); }
+    .card-1 { background: linear-gradient(145deg, #101833, #070912); }
+    .card-2 { background: linear-gradient(145deg, #0c1f38, #060b14); }
+    .card-3 { background: linear-gradient(145deg, #151436, #080814); }
 
     .split-tag {
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 2px;
-      color: var(--accent);
+      color: var(--cyan);
       margin-bottom: 6px;
     }
 
@@ -257,25 +254,24 @@
     .split-card p {
       font-size: 0.85rem;
       color: var(--muted);
-      max-width: 280px;
     }
 
-    /* Humanized Specs (Video Technique #8) */
+    /* Metrics */
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
     }
 
     .metric-box {
       background: var(--surface);
-      padding: 32px 24px;
+      padding: 30px 24px;
       border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(30, 80, 255, 0.16);
     }
 
     .metric-big {
-      font-size: 2.8rem;
+      font-size: 2.6rem;
       font-weight: 800;
       color: #fff;
       line-height: 1;
@@ -287,18 +283,18 @@
       margin-top: 10px;
     }
 
-    /* Packages */
+    /* Pricing */
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
     }
 
     .price-card {
       background: var(--surface);
-      padding: 32px 26px;
+      padding: 30px 24px;
       border-radius: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(30, 80, 255, 0.18);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -306,14 +302,15 @@
 
     .price-card.featured {
       border-color: var(--accent);
-      background: linear-gradient(180deg, rgba(255, 94, 26, 0.08), var(--surface));
+      background: linear-gradient(180deg, rgba(30, 80, 255, 0.16), var(--surface));
+      box-shadow: 0 12px 35px rgba(30, 80, 255, 0.15);
     }
 
     .tier-name {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 2px;
-      color: var(--muted);
+      color: var(--cyan);
     }
 
     .tier-price {
@@ -324,9 +321,9 @@
 
     .tier-list {
       list-style: none;
-      margin: 18px 0 28px;
+      margin: 16px 0 26px;
       font-size: 0.9rem;
-      color: #c8c8d4;
+      color: #cbd4f0;
     }
 
     .tier-list li {
@@ -339,7 +336,7 @@
       content: "→";
       position: absolute;
       left: 0;
-      color: var(--accent);
+      color: var(--cyan);
     }
 
     .btn-book {
@@ -347,8 +344,9 @@
       text-align: center;
       padding: 14px;
       border-radius: 12px;
-      background: #fff;
-      color: #000;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
       font-weight: 700;
       text-decoration: none;
       font-size: 0.9rem;
@@ -357,21 +355,22 @@
 
     .price-card.featured .btn-book {
       background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
     }
 
     footer {
       text-align: center;
-      padding: 50px 6%;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 45px 6%;
+      border-top: 1px solid rgba(30, 80, 255, 0.15);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
     @media (max-width: 680px) {
       .split-showcase {
         flex-direction: column;
-        height: 460px;
+        height: 450px;
       }
     }
   </style>
@@ -383,10 +382,9 @@
     <a href="#packages" class="nav-cta">Start a Project</a>
   </nav>
 
-  <!-- Interactive Hero -->
   <div class="hero">
     <div class="ambient-glow"></div>
-    <div class="badge">Digital Product & Web Studio</div>
+    <div class="badge">Digital Product &amp; Web Studio</div>
     <h1>We Build Websites People Can’t Stop Touching.</h1>
     <p>Interactive 3D product showcases, high-converting brand sites, and custom digital experiences engineered for modern businesses.</p>
 
@@ -399,16 +397,15 @@
     </div>
   </div>
 
-  <!-- Interactive Split Showcase -->
   <section>
     <div class="sec-title">What We Craft</div>
-    <h2 class="sec-heading">Tap or Hover to Explore Capabilities</h2>
+    <h2 class="sec-heading">Tap Cards to Explore Capabilities</h2>
     <div class="split-showcase">
       <div class="split-card card-1 active" onclick="activateCard(this)">
         <div class="split-tag">01 / Interactive</div>
         <h3>3D Product Launches</h3>
-        <p>Scroll-driven exploded views, touch-reactive animations, and luxury storytelling for D2C & physical brands.</p>
+        <p>Scroll-driven exploded views, touch-reactive animations, and luxury storytelling for D2C &amp; physical brands.</p>
       </div>
       <div class="split-card card-2" onclick="activateCard(this)">
         <div class="split-tag">02 / High-Conversion</div>
-        <h3>Business & Clinic Sites</h3>
+        <h3>Business &amp; Clinic Sites</h3>
